@@ -6,9 +6,14 @@ class Categoria(BaseModel):
     nome = models.CharField(max_length=20)
     area = models.CharField(max_length=20,##um atributo opcional
                             null=True,
-                            blank=True,)
+                            blank=True,
+                            verbose_name="Área do conhecimento",
+                            help_text="Informe a área do conhecimento segundo o padrão CAPES"
+                            )
     instituicao = models.CharField(max_length=10, #não permite criar um atributo novo obrigatório
-                               default="IFRS"
+                               default="IFRS",
+                               verbose_name= "Instituição",
+                               help_text= "Digite a instituição, com no máximo 10 caracteres",
                                    )
 
 ##dar os comandos antes quando cria um novo campo de executar
