@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator, MinLengthValidator, MaxValueValidator
 from django.db import models
 from exemplo.models import BaseModel
@@ -58,6 +59,32 @@ class Problema(BaseModel):
                                      default=0,
                                      help_text= "Quantidade de usuarios que resolveram o problema",)
     ##bloquear o resolvidos de alteração
+
+    def clean(self):
+        if self.pontuacao > 0 and self.resolvidos > 0:
+            raise ValidationError({
+                'pontuacao': "Pontuação não pode ser mario que zero no caso de resolvidos maior que zero",
+                'resolvidos': "Não pode haver pessoas que resolveram o problema se a pontuacão é maior que zero",
+                                   }
+            )
+        elif "teste" in self.descricao and "teste" in self.exemplo_entrada:
+            raise ValidationError({
+                'descricao': "No caso de teste, apenas um campo pode conter a palavra teste",
+                'exemplo_entrada': "No caso de teste, apenas um campo pode conter a palavra teste"
+            })
+    class Meta:
+        unique_together = ('nivel', 'titulo')
+        # cria uma constrain pro banco
+        verbose_name='Problema de Computação'
+        verbose_name_plural = 'Problemas de Computação'
+        # evitar que ele escreva "Problema de computaçãos"
+        ordering = ['-titulo', 'cod']
+        #
+        def __str__(self):
+            return  f"{self.cod} - {self.titulo}"
+
+
+##isso é um validador crossfield
 
 
 
