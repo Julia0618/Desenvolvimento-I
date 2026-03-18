@@ -6,3 +6,7 @@ from .reporter import *
 from .artigo import *
 from .revista import *
 from .reportagem import *
+#disciplina antes por causa da dependencia
+from .disciplina import *
+from .aluno import *
+from .matricula import *
